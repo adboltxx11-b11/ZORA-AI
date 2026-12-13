@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
+    --font-body: 'DM Sans', 'IBM Plex Sans Arabic', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  html.zora-font-sm {
+    font-size: 14px;
+  }
+
+  html.zora-font-md {
+    font-size: 16px;
+  }
+
+  html.zora-font-lg {
+    font-size: 18px;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.45);
+}
+
+/* Subtle glass panel styling matching ZORA reference */
+.zora-glass {
+  background: rgba(17, 23, 38, 0.84);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+html:not(.dark) .zora-glass {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.zora-glow-border {
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22), 0 12px 40px -12px rgba(37, 99, 235, 0.28);
+}
+
+/* Markdown prose polish */
+.zora-prose pre {
+  margin: 0;
+}
+
+.zora-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+
+.zora-prose th,
+.zora-prose td {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+}
+
+.zora-prose th {
+  background: rgba(56, 189, 248, 0.08);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

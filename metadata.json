@@ -1,0 +1,6 @@
+{
+  "name": "ZORA",
+  "description": "ZORA — All-in-one AI super-app for reasoning chat, image & video studio, website builder, code sandbox, multimodal files, and real-time voice.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
